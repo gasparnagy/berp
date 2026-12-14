@@ -2,12 +2,12 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFrameworks>net8.0;net9.0</TargetFrameworks>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
 
     <Company>Spec Solutions</Company>
     <Product>BERP Parser Generator</Product>
     <Authors>Spec Solutions</Authors>
-    <Copyright>Copyright (C) 2016-2025 Gaspar Nagy (Spec Solutions)</Copyright>
+    <Copyright>Copyright (C) 2016-2026 Gaspar Nagy (Spec Solutions)</Copyright>
 
     <PackageProjectUrl>https://github.com/gasparnagy/berp</PackageProjectUrl>
     <PackageTags>parser parser-generator gherkin</PackageTags>
