@@ -14,15 +14,6 @@ cd src
 dotnet build -c "%CONFIG_VAL%" -p:Version=%PRODVER%
 IF ERRORLEVEL 1 GOTO error
 
-@ECHO *** signing NuGet package ***
-
-@mkdir %UNSIGNED_OUTPUT_DIR%
-COPY %OUTPUT_DIR%\%PACKAGE_FILENAME% %UNSIGNED_OUTPUT_DIR%\%PACKAGE_FILENAME%
-@IF ERRORLEVEL 1 GOTO error
-
-dotnet nuget sign %UNSIGNED_OUTPUT_DIR%\%PACKAGE_FILENAME% --certificate-subject-name "Spec Solutions Kft."  --timestamper http://timestamp.sectigo.com --output %OUTPUT_DIR%\
-@IF ERRORLEVEL 1 GOTO error
-
 @echo *** publish NuGet packages ***
 
 copy /Y %OUTPUT_DIR%\%PACKAGE_FILENAME% %NUGET_LOCAL_FEED%\%PACKAGE_FILENAME%
