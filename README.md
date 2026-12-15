@@ -6,11 +6,30 @@ A flexible cross-language parser generator with support for languages without ex
 
 ## Installation
 
-It can be installed from [NuGet](https://www.nuget.org/packages/Berp). The executable is within the `tools/net471` folder inside the package.
+Berp is distributed as a .NET tool on [NuGet](https://www.nuget.org/packages/Berp). It requires the .NET 10 or .NET 11 runtime.
+
+```
+dotnet tool install --global Berp
+```
+
+## Usage
+
+```
+berp -g <grammar.berp> -t <template.razor> -o <output-file>
+```
+
+Options:
+
+* `-g`, `--grammar` (required): the grammar (`.berp`) file
+* `-t`, `--template` (required): the template (`.razor`) file that defines the target language (see [Supported target languages](#supported-target-languages))
+* `-o`, `--output` (required): the generated parser file
+* `-d`, `--details`: print details during execution
+* `--settings`: extend or override settings in the grammar file, using the `key1=value1,key2=value2,key3=!file-path-to-load-setting-from` format
+* `--noBOM`: do not include a UTF-8 BOM in the generated file
 
 ## Features
 
-* generates parser for it's own grammar (the "hello world" for parser generators), see [Berp Grammar](https://github.com/gasparnagy/berp/blob/master/src/Berp/BerpGrammar/BerpGrammar.berp)
+* generates parser for its own grammar (the "hello world" for parser generators), see [Berp Grammar](https://github.com/gasparnagy/berp/blob/main/src/Berp/BerpGrammar/BerpGrammar.berp)
 * does not generate a lexer/tokenizer, so ideal for languages where tokenization is easy or anyway not really possible
 * simple, BNF-like grammar definition
 * supports multiple target languages (currently C#, Java, Ruby, JavaScript, Go, Python) with the same grammar (the language generation is specified in template files)
@@ -25,10 +44,12 @@ It can be installed from [NuGet](https://www.nuget.org/packages/Berp). The execu
 
 ## Samples
 
-* [Berp Grammar](https://github.com/gasparnagy/berp/blob/master/src/Berp/BerpGrammar/BerpGrammar.berp)
-* [Gherkin Grammar](https://github.com/gasparnagy/berp/blob/master/examples/gherkin/GherkinGrammar.berp)
+* [Berp Grammar](https://github.com/gasparnagy/berp/blob/main/src/Berp/BerpGrammar/BerpGrammar.berp)
+* [Gherkin Grammar](https://github.com/gasparnagy/berp/blob/main/examples/gherkin/GherkinGrammar.berp)
 
 ## Supported target languages
+
+The templates are in the [`src/Berp/GeneratorTemplates`](src/Berp/GeneratorTemplates) folder.
 
 * C# - `CSharp.razor`
 * Java - `Java.razor`
@@ -37,12 +58,20 @@ It can be installed from [NuGet](https://www.nuget.org/packages/Berp). The execu
 * Go - `Go.razor`
 * Python - `Python.razor`
 
+## Building from source
+
+Building requires the .NET 10 and .NET 11 SDKs.
+
+```
+dotnet build src/Berp.slnx
+dotnet test src/Berp.slnx
+```
+
 ## TODO
 
 * Go: separate line from token
 * Go: support for SimpleTokenMatcher
 * Go: support for MaxCollectedError
-* Import Perl from [Gherkin](https://github.com/cucumber/cucumber/blob/master/gherkin/perl/gherkin-perl.razor)
-* Import Objective-C from Gherkin [header](https://github.com/cucumber/cucumber/blob/master/gherkin/objective-c/gherkin-objective-c-header.razor) & [implementation](https://github.com/cucumber/cucumber/blob/master/gherkin/objective-c/gherkin-objective-c-implementation.razor)
-* Import C from Gherkin [header](https://github.com/cucumber/cucumber/blob/master/gherkin/c/gherkin-c-rule-type.razor) & [implementation](https://github.com/cucumber/cucumber/blob/master/gherkin/c/gherkin-c-parser.razor)
+* Import Perl from [Gherkin](https://github.com/cucumber/gherkin/blob/main/perl/gherkin-perl.razor)
+* Import C from Gherkin [header](https://github.com/cucumber/gherkin/blob/main/c/gherkin-c-rule-type.razor) & [implementation](https://github.com/cucumber/gherkin/blob/main/c/gherkin-c-parser.razor)
 
