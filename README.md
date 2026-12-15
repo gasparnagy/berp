@@ -1,5 +1,7 @@
 # Berp
 
+[![CI](https://github.com/gasparnagy/berp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gasparnagy/berp/actions/workflows/ci.yml)
+
 A flexible cross-language parser generator with support for languages without explicit tokenization rules (like Gherkin).
 
 ## Installation
