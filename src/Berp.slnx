@@ -3,7 +3,6 @@
     <File Path="../CHANGELOG.md" />
     <File Path="../LICENSE" />
     <File Path="../README.md" />
-    <File Path="../release.cmd" />
   </Folder>
   <Project Path="Berp.Specs/Berp.Specs.csproj">
     <BuildDependency Project="Berp/Berp.csproj" />

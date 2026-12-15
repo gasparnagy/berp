@@ -17,7 +17,7 @@ public class GenerationStepDefinitions(ITestOutputHelper testOutputHelper)
     [Given("there is a complex grammar")]
     public void GivenThereIsAComplexGrammar()
     {
-        var fullPath = TestFolders.GetInputFilePath(@"BerpGrammarParserForTest\BerpGrammar.berp");
+        var fullPath = TestFolders.GetInputFilePath("BerpGrammarParserForTest/BerpGrammar.berp");
         grammarDefinition = File.ReadAllText(fullPath);
     }
 
